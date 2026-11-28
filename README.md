@@ -117,6 +117,22 @@ Para o backend falar com o agente, use o mesmo `AGENTE_SEGREDO` no `.env` dos do
 `AGENTE_URL=http://127.0.0.1:8001` no do backend. Os detalhes estão em `backend/README.md`,
 `frontend/README.md`, `agente/README.md` e `mcp_server/README.md`.
 
+## Banco de dados
+
+O esquema é criado e atualizado pelas 21 migrações do Django (`backend/juripredict/*/migrations/`:
+accounts 4, api 14, auditlog 1, organizations 2). Sem `DATABASE_URL` (ou `DB_HOST`), o backend usa
+SQLite em `backend/juripredict/db.sqlite3`; com ela, PostgreSQL. No Docker e no Render, o
+`backend/iniciar.sh` aplica as migrações a cada início.
+
+```powershell
+python backend\juripredict\manage.py migrate          # cria ou atualiza todas as tabelas
+python backend\juripredict\manage.py createsuperuser  # opcional: acesso ao /admin/
+```
+
+A conta do escritório é criada pela própria tela de cadastro. A base de decisões do TRT-16 é
+carregada à parte, com `importar_decisoes_trt` (ver abaixo). O pipeline de dados tem esquema
+próprio, em `dataset/pipeline/schema.sql`.
+
 ## Bases de dados: jurimetria e RAG
 
 O corpus são sentenças públicas do TRT-16 baixadas do Falcão (`dataset/collector/`), fora do Git
