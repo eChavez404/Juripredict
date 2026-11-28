@@ -32,6 +32,14 @@ O JuriPredict responde isso para o **adicional de insalubridade e o de periculos
 - **Conector MCP:** o Claude e outros assistentes consultam os dados do escritório, somente
   leitura, autorizados por OAuth numa tela do app (`/mcp`).
 
+## Demonstração
+
+**[Vídeo da aplicação em funcionamento](demo/juripredict-demo.mp4)** (3 min 25 s, sem áudio, com legendas
+na tela): acesso, visão geral e pendências, clientes, processos, agenda e cálculo de prazo, jurimetria do
+TRT-16 e da carteira, o agente de IA analisando um caso fictício (o índice vai de 67 para 100 quando
+chega o laudo do perito), equipe, auditoria, privacidade e a autorização do conector MCP. Gravado na
+aplicação local, com um escritório fictício e a base real de decisões do TRT-16.
+
 ## Princípios
 
 - **Nenhum número aparece sozinho.** Toda taxa vem com o número de casos, o intervalo de
